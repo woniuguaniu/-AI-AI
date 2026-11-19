@@ -318,6 +318,8 @@ const dataUri = `data:image/png;base64,${base64Image}`;
 - ❌ 给 Gemini 传 `assistant`(应该是 `model`)
 - ❌ 给非 o1 模型传 `developer`
 
+> 2026-11-19 补：OpenAI 官方文档现在对 `gpt-6-astra` 的示例也使用 `developer` 角色，它在 OpenAI 自家较新的模型上已不限于 o1 系列；其他厂商的兼容接口是否接受仍需实测。见 [OpenAI 官方提示词指南解读 § 4](../02_提示词工程/OpenAI官方提示词指南解读.md#4-developer-角色与四段结构)。
+
 ### 2.2 坑 2:御三家的"严格参数"问题
 
 大部分模型服务对请求参数比较宽松——**传了不需要的参数也会自动忽略**。

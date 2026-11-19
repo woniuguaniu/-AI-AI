@@ -2,6 +2,13 @@
 
 本文件记录知识库层面的新增、迁移、回填和结构整改。具体笔记内部的小修订仍可写在各自文末。
 
+## 2026-11-19
+
+- 新增 [OpenAI 官方提示词指南解读](02_提示词工程/OpenAI官方提示词指南解读.md)（02 模块附录，不占 01–10 编号）：四条打磨建议、提示词当代码管、developer 角色与四段结构、GPT-6 五个行为倾向、提示词缓存的写法，另记官方各页之间的 4 处不一致。
+- 资料：2026-11-19 查阅 OpenAI 开发者文档 6 个页面正文（Prompting、Migrate from prompt objects、Prompt engineering、Reasoning best practices、Using GPT-6、Prompt caching）。Citation formatting、Prompt generation、Frontend prompting 三页未读；下线日期在 deprecations 页复核；未调用 API，示例里只有构建函数在本地执行过。
+- 回链 7 处：02 模块的 03 / 04 / 08 / 09 / 10 章、[上下文窗口与 Token 计费](00_核心概念/上下文窗口与Token计费.md)、[LLM 接口规范实战](03_应用实践/LLM接口规范实战.md)。后者 § 2.1 加注：`developer` 角色在 OpenAI 自家较新模型上已不限于 o1 系列。
+- 同步根 README、02 模块 README、知识导图（97 篇 / 486 条要点）。
+
 ## 2026-11-07
 
 - 根 README 与 [08 知识导图](08_知识导图/README.md) 加入网页导图的在线地址：GitHub 仓库里点开 `.htm` 只显示源代码，要从 GitHub Pages 打开才是可交互的导图。仓库的 Website 设为站点首页。
