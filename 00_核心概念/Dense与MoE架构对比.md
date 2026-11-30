@@ -257,6 +257,7 @@ RoPE = **Rotary Position Embedding**，旋转位置编码。
 - **MoE 的具体实现**：DeepSeek 是 MoE 工程化的代表，详见 [DeepSeek.md § MoE](../01_模型架构/DeepSeek.md)
 - **选完模型怎么部署**：见 [本地部署模型量化选型.md](../03_应用实践/本地部署模型量化选型.md)（Model Card 阅读 / config.json / 精度 / 量化 / 显卡匹配）
 - **不同家族的 Dense / MoE 选择**：[各家LLM模型特点速查.md](../03_应用实践/各家LLM模型特点速查.md)（DeepSeek/Qwen/GLM/MiniMax 等开源家族的 Dense 与 MoE 阵容对比）
+- **另一个省参数的方向**：MoE 是每次只用一部分参数，[循环 Transformer](../01_模型架构/循环Transformer.md) 是同一部分参数用多次，两者可以叠加
 - **MoE 对显存的真实需求**：[NVIDIA显卡架构与AI算力.md](../05_技术基础/NVIDIA显卡架构与AI算力.md)（全 GPU 驻留按总权重而非激活参数算容量）；装不下时见 [资源受限的 MoE 本地部署](../03_应用实践/资源受限的MoE本地部署.md)，区分专家权重卸载与 KV 分级
 
 ---

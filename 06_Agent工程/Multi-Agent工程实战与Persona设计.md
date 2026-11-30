@@ -442,6 +442,7 @@ AI 擅长**推理和决策**,但**完全不会**:
 - **[Agent 发展轨迹四阶段.md](Agent发展轨迹四阶段.md)** — 多 Agent 协作是第四阶段 Harness Engineering 的高级形态,本文是该阶段的**具体落地例**。
 - **[Eval 测评体系.md](Eval测评体系.md)** — 7 人团队里的"复盘官"实际上就是在做 Eval 工作(LLM-as-Judge + 离线 Eval)。
 - **[Agent 安全攻防.md](Agent安全攻防.md)** — 案例中提到的 "OpenClaw" 在该笔记中作为安全测试工具被提及;此外"原则四 共享真相源"也是防"数据投毒"的基础设施。
+- **[DeepSeek Super-agent 架构.md](DeepSeek-Super-agent架构.md)** — **另一种分工方式**：本文按角色分工，Super-agent 按「协调」与「执行」分工，Router 只管任务之间的关系，不管任务内部怎么拆。
 - **[Claude Code 扩展生态.md](Claude%20Code%20扩展生态.md)** — Persona 思想在 Claude Code 生态中以 **Skill** 形态实现,可对比阅读。
 - **[02_提示词工程/10_AI 应用架构.md § 10.7](../02_提示词工程/10_AI应用架构.md)** — 介绍了 CrewAI / AutoGen 等多 Agent 框架,本文是"框架背后真实工程实践"的补充。
 

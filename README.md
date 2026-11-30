@@ -74,6 +74,7 @@
 | DeepSeek | [DeepSeek.md](01_模型架构/DeepSeek.md) | 架构层 (MLA / MoE) + 训练层 (GRPO / R1 多阶段训练 / R1-Distill 蒸馏家族)；含成本对比、Aha Moment 涌现解析 |
 | **DeepSeek Engram 条件记忆** | [DeepSeek_Engram条件记忆.md](01_模型架构/DeepSeek_Engram条件记忆.md) | **给大模型加"查字典"模块**(DeepSeek 2026 年 1 月发表):**条件记忆 vs 条件计算(MoE)** 对比 + 三大关键设计(**哈希查表 O(1) + 多头哈希防撞车 + 上下文门控防张冠李戴**) + **第 2 层注入最优** 实验结论 + **U 型最优配比**(75-80% 推理 + 20-25% 记忆) + 27B 模型实测(**长文本大海捞针 84%→97%**) + **DRAM 存记忆表不占 HBM 显存**(PCIe 异步预取)的硬件意义;已应用于 DeepSeek V4 支撑 1M token 上下文 |
 | **决策型模型 Jev 与 System One** | [决策型模型Jev与System-One.md](01_模型架构/决策型模型Jev与System-One.md) | **只做判断、不说话的模型**（TypeSafe AI，2026-09）:**并行采样 vs 自回归** + **Choice / Score / Noul 三原语** + **RLHF / RLVR / RLCD 三条后训练路线** + **校准与置信度门控** + **零幻觉的真实含义** + **官方九条缺陷**（字面理解 / 不会计数 / 结构不变量不保证）+ **评测数据怎么读**（与 Terra 同档、比 Opus 5 低 5 点、自测无复现）+ **能不能做自动驾驶决策层**的完整推演（规则式 / 模块化 / 端到端 / VLA + 无人机控制回路实证） |
+| **循环 Transformer** | [循环Transformer.md](01_模型架构/循环Transformer.md) | **同一组层跑多遍**（Loop Transformer / Looped Transformer / recurrent depth / 循环深度）：**省参数不省算力** + **三明治结构** + **四个设计旋钮**（循环哪些层 / 跑几轮 / 防跑偏 / 从头训、中途引入还是后改造）+ **谁在用**（Huginn / Ouro / Nanbeige4.2-3B / Dory1.0-4B / GLM-5.4 已明示，OpenAI GPT-6 系列仅有报道）+ **GLM-5.4 拆解**（750B 基座中间 28 层跑两轮：**门控渐进更新 / KV cache 共享加滑窗 / 稀疏索引复用**）+ **隐式推理与思维链监控的争议** + 读发布稿的五个问题；效果数据均为厂商自报，未实测 |
 
 ### 02 提示词工程（子项目）
 
@@ -164,6 +165,7 @@
 | **极简可控的 Coding Agent 设计（pi）** | [极简可控的Coding-Agent设计-pi.md](06_Agent工程/极简可控的Coding-Agent设计-pi.md) | **拆解 Mario Zechner 的开源极简 Coding Agent「pi」（earendil-works/pi）**：重点写**三大优势**——**① 可视化/可观测性**（会话 JSONL 文档化 / 结构化分离的工具结果 / `/tree` 会话树 / 反对黑盒 sub-agent，用 tmux 协同调试 LLDB）+ **② 自定义**（核心极小，靠 Prompt Template / Skill / TS Extension / Pi Package 四层扩展无限生长，砍掉的 MCP/plan mode 全能加回，甚至能跑 Doom）+ **③ 极简可控**（系统提示词+工具 **< 1000 tokens** / 默认仅 4 工具 read·write·edit·bash / 前沿模型已被 RL 训练到天然懂 Coding Agent）+ **pi vs Claude Code vs Codex 16 维横向对比表** + **「六个 No」与替代方案**（No 权限弹窗用容器 / No MCP 用 CLI+README / No sub-agent 用 tmux / No plan mode 用 PLAN.md / No TODO 用 TODO.md / No 后台 bash 用 tmux）+ **Terminal-Bench 2.0 跑分背书**（极简不输堆料，Terminus 2 旁证）+ **整理者 5 点独立分析**（存在性证明 / 三优势同源于 Context Engineering / 对新手是伪优势 / 最该被抄的两点 / YOLO 在生产不可接受）|
 
 | **Skill 工程化设计与失效防御** | [Skill工程化设计与失效防御.md](06_Agent工程/Skill工程化设计与失效防御.md) | **回答「为什么写好的 skill 用着用着就失效了」**：靶心是**规则一直在、只是 Agent 没读**（跨任务不重走路由 + `/compact` 后 SKILL.md 已不在上下文）+ **四个可迁移方法**——**① 声明 vs 检验句**（把「保持简洁」改写成执行后能自问的「资深工程师会觉得这过度复杂吗」，让原则带上可触发的钩子）、**② 薄壳 thin shell**（自然语言指令会被压缩摘要掉、结构化表格会被保留，所以把路由表**内联**进 CLAUDE.md 而非写「去读 SKILL.md」；含 Quick Routing / Auto-Triggers / Red Flags 三块模板）、**③ 激活优于存储**（判据：「下次走正常任务路径会自然读到吗」——不会就只是记下来了、没生效，适用于任何知识库）、**④ Recording Threshold 2/3 门槛**（可重复 + 代价高 + 代码不可见，配录入/不录入实例对照）+ **四道防线分工表**（Session Discipline / 薄壳 / SessionStart hook / PreToolUse hook，前两层靠自觉、后两层靠 `exit 2` 物理拦截）+ **借口表只能从真实失败里抄**（凭空扩写会稀释压力值）+ 单文件何时裂成文件夹 + description 决定命中率（模型倾向 undertrigger）+ 8 条常见误区；源自 linux.do @woji_666 约 5 万字长文，配套项目 WoJiSama/skill-based-architecture |
+| **DeepSeek Super-agent 架构** | [DeepSeek-Super-agent架构.md](06_Agent工程/DeepSeek-Super-agent架构.md) | **把「管会话」交给系统**（超级智能体，DeepSeek Harness 团队 2026-10-31 公开）：**瓶颈从模型能力转到人的注意力**（一人只能盯 3–5 个会话）+ **Router 与 Worker 双层架构** + 五个模块（**事件驱动 Trigger / 订阅直通 / 异步全双工 / 存算分离 / 外部 Watchdog**）+ 官方实验数据怎么读（拿 token 换时间，合成负载）+ 开源原型 **dsh-superagent** + 官方列出的四个未解决问题；是架构探索与研究原型，不是产品，未实测 |
 
 ### 07 文生图与文生视频
 
@@ -175,7 +177,7 @@
 
 | 主题 | 文件 | 简介 |
 |------|------|------|
-| **知识库导图（底稿）** | [知识库导图.md](08_知识导图/知识库导图.md) | **全库提纲导图**：把正文笔记压缩成「模块 → 主题分组 → 笔记 → 3–5 条核心要点」，同一份底稿生成**网页导图**（[知识库导图.htm](08_知识导图/知识库导图.htm)，markmap 离线单文件，默认折叠到笔记标题、点开看要点；[在线打开](https://woniuguaniu.github.io/ai-knowledge-base/08_%E7%9F%A5%E8%AF%86%E5%AF%BC%E5%9B%BE/%E7%9F%A5%E8%AF%86%E5%BA%93%E5%AF%BC%E5%9B%BE.htm)）和 **XMind 文件**（[知识库导图.xmind](08_知识导图/知识库导图.xmind)）；`_scripts/build_mindmap.py` 负责检查漏收 / 断链 / 要点长度 / 原文改动，并一键重新生成；**已收录全部 8 个模块 97 篇、486 条要点** |
+| **知识库导图（底稿）** | [知识库导图.md](08_知识导图/知识库导图.md) | **全库提纲导图**：把正文笔记压缩成「模块 → 主题分组 → 笔记 → 3–5 条核心要点」，同一份底稿生成**网页导图**（[知识库导图.htm](08_知识导图/知识库导图.htm)，markmap 离线单文件，默认折叠到笔记标题、点开看要点；[在线打开](https://woniuguaniu.github.io/ai-knowledge-base/08_%E7%9F%A5%E8%AF%86%E5%AF%BC%E5%9B%BE/%E7%9F%A5%E8%AF%86%E5%BA%93%E5%AF%BC%E5%9B%BE.htm)）和 **XMind 文件**（[知识库导图.xmind](08_知识导图/知识库导图.xmind)）；`_scripts/build_mindmap.py` 负责检查漏收 / 断链 / 要点长度 / 原文改动，并一键重新生成；**已收录全部 8 个模块 99 篇、496 条要点** |
 
 
 ---

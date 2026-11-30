@@ -460,6 +460,7 @@ Thoughtworks 的 Birgitta Böckeler 提出的 Harness 设计框架：
 | [05_技术基础/软件架构设计详解.md](../05_技术基础/软件架构设计详解.md) | Harness Engineering 本质是"软件架构"在 AI 时代的新分支——分层、关注点分离、可替换性等原则同样适用 |
 | [Multi-Agent 工程实战与 Persona 设计](Multi-Agent工程实战与Persona设计.md) | 五层架构的多 Agent 落地案例:**记忆层**对应"共享真相源",**编排层**对应"R&D 流水线",**执行层**对应"任务二分法"(脚本 vs AI) |
 | [Function Calling 与 MCP 工程指南](Function%20Calling与MCP工程指南.md) | **执行层**的具体实现——工具调用协议、御三家差异、MCP "USB 化"工具生态 |
+| [DeepSeek Super-agent 架构](DeepSeek-Super-agent架构.md) | Harness 层的一个新课题：多个任务同时跑时谁来管会话。Router 与 Worker 双层、事件驱动、存算分离、外部 Watchdog |
 | [极简可控的 Coding Agent 设计（pi）](极简可控的Coding-Agent设计-pi.md) | **极简派落地案例**:pi 是一个真实 harness,把"可观测/状态外置/上下文工程"做到极致——系统提示词 < 1000 token、只留 4 个工具,反向印证 Harness 工程"控制什么进上下文"的核心命题 |
 | [Loop Engineering 与四代演化](Loop%20Engineering与四代演化.md) | **Harness 之后的下一跃迁**：Loop 把"目标定义 + 定时驱动"叠在 harness 之上；§ 2.2 的任务 harness 层正是 Loop 的作业面 |
 | [Agent 发展轨迹四阶段](Agent发展轨迹四阶段.md) | § 1.1 的"瓶颈迁移"（prompt → context → harness）是那篇四阶段史观的另一种讲法，两文互为印证 |
